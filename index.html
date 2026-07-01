@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI 측정기</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#FFD700;
+    font-family:"맑은 고딕",sans-serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    min-height:100vh;
+}
+
+.container{
+
+    width:750px;
+
+    background:white;
+
+    border:8px solid #2E3B2E;
+
+    border-radius:20px;
+
+    box-shadow:0 0 30px rgba(0,0,0,.4);
+
+    padding:35px;
+
+}
+
+h1{
+
+    text-align:center;
+
+    font-size:46px;
+
+    color:#1B5E20;
+
+    margin-bottom:30px;
+
+    letter-spacing:3px;
+
+    text-shadow:2px 2px white;
+
+}
+
+.badge{
+
+    width:180px;
+
+    margin:auto;
+
+    text-align:center;
+
+    background:#33691E;
+
+    color:white;
+
+    padding:8px;
+
+    border-radius:30px;
+
+    margin-bottom:25px;
+
+    font-weight:bold;
+
+}
+
+label{
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    color:#333;
+
+}
+
+input{
+
+    width:100%;
+
+    margin-top:8px;
+
+    margin-bottom:20px;
+
+    padding:14px;
+
+    font-size:22px;
+
+    border-radius:8px;
+
+    border:3px solid #33691E;
+
+}
+
+button{
+
+    width:100%;
+
+    padding:18px;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    background:#2E7D32;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#1B5E20;
+
+}
+
+.result{
+
+    margin-top:30px;
+
+    background:#FFFDE7;
+
+    border:3px solid #33691E;
+
+    border-radius:12px;
+
+    padding:20px;
+
+}
+
+#bmi{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:#0D47A1;
+
+}
+
+#advice{
+
+    margin-top:18px;
+
+    line-height:1.9;
+
+    font-size:18px;
+
+    color:#222;
+
+}
+
+.footer{
+
+    text-align:center;
+
+    margin-top:30px;
+
+    font-size:28px;
+
+    color:#1B5E20;
+
+    font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="badge">
+건강 관리 임무
+</div>
+
+<h1>BMI 측정기</h1>
+
+<label>키(cm)</label>
+
+<input id="height" type="number" placeholder="예 : 175">
+
+<label>몸무게(kg)</label>
+
+<input id="weight" type="number" placeholder="예 : 72">
+
+<button onclick="calcBMI()">
+BMI 계산 시작
+</button>
+
+<div class="result">
+
+<div id="bmi"></div>
+
+<div id="advice"></div>
+
+</div>
+
+<div class="footer">
+kimhyunnkhan
+</div>
+
+</div>
+
+<script>
+
+function calcBMI(){
+
+let h=document.getElementById("height").value/100;
+
+let w=parseFloat(document.getElementById("weight").value);
+
+if(h<=0||w<=0){
+
+alert("키와 몸무게를 입력하세요.");
+
+return;
+
+}
+
+let bmi=w/(h*h);
+
+let state="";
+let advice="";
+
+if(bmi<18.5){
+
+state="저체중";
+
+advice=
+"의사 조언 : 현재 BMI는 저체중입니다. 앞으로 4주 동안 하루 세 끼를 규칙적으로 먹고, 계란·생선·닭가슴살·두부 등 단백질을 충분히 섭취하십시오. 하루 30분 이상 근력운동을 주 3~4회 실시하고, 수면은 7~8시간 유지하는 것이 좋습니다. 체중을 매주 같은 시간에 기록하여 변화를 확인하고, 체중 증가가 없거나 피로감이 지속되면 병원을 방문하여 영양 상태와 건강 상태를 확인받으십시오.";
+
+}
+else if(bmi<23){
+
+state="정상";
+
+advice=
+"의사 조언 : 현재 BMI는 정상 범위입니다. 지금의 건강을 유지하는 것이 가장 중요한 임무입니다. 매일 30분 이상 걷기 또는 가벼운 달리기를 실천하고, 주 2~3회 근력운동을 병행하십시오. 채소와 과일을 충분히 섭취하고, 짠 음식과 과도한 당류는 줄이십시오. 충분한 수면과 규칙적인 생활을 유지하며 6개월에서 1년에 한 번 건강검진을 받아 건강 상태를 확인하는 것을 권장합니다.";
+
+}
+else if(bmi<25){
+
+state="과체중";
+
+advice=
+"의사 조언 : 현재 BMI는 과체중입니다. 오늘부터 식사량을 10~20% 줄이고, 튀김·탄산음료·야식은 가능한 한 피하십시오. 하루 40분 이상 빠르게 걷기나 자전거 타기를 실시하고, 주 3회 근력운동을 병행하십시오. 매주 체중과 허리둘레를 기록하여 관리하고, 3개월 동안 현재 체중의 약 5% 감량을 목표로 생활습관을 개선하면 건강에 큰 도움이 됩니다.";
+
+}
+else{
+
+state="비만";
+
+advice=
+"의사 조언 : 현재 BMI는 비만 범위입니다. 오늘부터 식단을 체계적으로 관리하고, 하루 1시간 정도의 유산소 운동과 주 3회 근력운동을 꾸준히 실시하십시오. 음주와 야식은 줄이고, 단 음료 대신 물을 충분히 마시는 습관을 들이십시오. 혈압·혈당·콜레스테롤 검사를 받아 현재 건강 상태를 확인하고, 전문 의료진과 상담하여 체중 감량 목표와 운동 계획을 세우는 것이 좋습니다. 꾸준한 실천이 건강 회복의 가장 중요한 방법입니다.";
+
+}
+
+document.getElementById("bmi").innerHTML=
+"당신의 BMI : <b>"+bmi.toFixed(1)+"</b> ("+state+")";
+
+document.getElementById("advice").innerHTML=advice;
+
+}
+
+</script>
+
+</body>
+</html>
